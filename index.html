@@ -50,7 +50,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;borde
 <div id="app"></div>
 <script>
 // ====== KONFIGURASI: isi base URL GitHub Pages Anda (mis. "https://username.github.io/ukom/data/") ======
-const CONFIG={base:"",pass:""};
+const CONFIG={base:"./",pass:""};
 // Struktur file di GitHub: materi.json, soal/index.json, soal/paketX.json, profil.json (lihat README di balasan)
 const MATERI=[["anak","Keperawatan Anak","🧸"],["jiwa","Keperawatan Jiwa","🧠"],["kmb","Keperawatan Medikal Bedah","🫀"],["mat","Keperawatan Maternitas","🤰"],["gadar","Keperawatan Gadar & Kritis","🚑"],["manaj","Manajemen & Etika Keperawatan","⚖️"],["kom","Keperawatan Komunitas","🏘️"],["diag","Diagnosa & Intervensi Keperawatan","📋"]].map(([k,j,i])=>({kode:k,judul:j,ikon:i,html:`<div style="font-family:system-ui;padding:12px"><h2 style="color:#0b2a5b">${j}</h2><p>Ini materi contoh. Ganti dengan file HTML materi Anda di GitHub.</p><ul><li>Konsep dasar</li><li>Pengkajian</li><li>Intervensi prioritas</li></ul></div>`}));
 const PAKET=[{id:"contoh",judul:"Paket Contoh 1",soal:[
