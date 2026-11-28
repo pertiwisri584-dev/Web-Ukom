@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UKOM Nurse Academy</title>
+<style>
+:root{--navy:#0b2a5b;--blue:#1e63d6;--sky:#dcecff;--soft:#f2f8ff;--text:#14213d;--ok:#16a34a;--warn:#f59e0b;--gray:#cfd8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body.prot{-webkit-user-select:none;user-select:none}
+body.blur #app{filter:blur(24px)}
+@media print{body{display:none!important}}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:var(--blue);color:#fff;font-weight:600}
+button.ghost{background:var(--sky);color:var(--navy)}button:disabled{opacity:.5}
+input{font:inherit;width:100%;padding:12px;border:1.5px solid var(--gray);border-radius:10px;margin:6px 0 12px;position:relative;z-index:5;background:#fff;color:var(--text);-webkit-user-select:text;user-select:text;pointer-events:auto}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+.top{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0}.top span{opacity:.9;font-size:14px}
+.login{min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 10%,var(--sky),#fff 55%);padding:16px}
+.card{background:#fff;border:1px solid var(--sky);border-radius:18px;padding:20px;box-shadow:0 8px 24px rgba(11,42,91,.08)}
+.login .card{width:min(380px,100%);text-align:center}
+.login h2{color:var(--navy);margin:8px 0 2px}.muted{color:#5b6b86;font-size:14px}
+.scene{perspective:700px;height:120px;display:grid;place-items:center;margin-bottom:14px;pointer-events:none;overflow:hidden}.scene *{pointer-events:none}
+.cube{width:70px;height:70px;position:relative;transform-style:preserve-3d;animation:spin 9s linear infinite}
+.cube i{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-style:normal;background:var(--soft);border:2px solid var(--blue);border-radius:10px;backface-visibility:visible;opacity:.95}
+.cube i:nth-child(1){transform:translateZ(35px)}.cube i:nth-child(2){transform:rotateY(90deg) translateZ(35px)}
+.cube i:nth-child(3){transform:rotateY(180deg) translateZ(35px)}.cube i:nth-child(4){transform:rotateY(-90deg) translateZ(35px)}
+.cube i:nth-child(5){transform:rotateX(90deg) translateZ(35px)}.cube i:nth-child(6){transform:rotateX(-90deg) translateZ(35px)}
+@keyframes spin{to{transform:rotateX(360deg) rotateY(360deg)}}
+.tile{perspective:500px;display:inline-block}.ico{display:inline-block;font-size:42px;animation:flip 4s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes flip{0%,100%{transform:rotateY(-25deg) translateY(0)}50%{transform:rotateY(25deg) translateY(-6px)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{cursor:pointer;transition:transform .2s}.item:hover{transform:translateY(-4px)}
+.item h3{margin:6px 0;color:var(--navy);font-size:16px}
+.bar{height:8px;background:var(--sky);border-radius:9px;overflow:hidden}.bar b{display:block;height:100%;background:var(--blue)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.opt{display:block;width:100%;text-align:left;background:#fff;color:var(--text);border:1.5px solid var(--gray);margin:8px 0;font-weight:500}
+.opt.sel{border-color:var(--blue);background:var(--sky)}.opt.right{border-color:var(--ok);background:#e8f8ee}.opt.wrong{border-color:#dc2626;background:#fdecec}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:10px}
+.nav button{padding:8px 0;background:var(--gray);color:var(--text)}
+.nav .a{background:var(--blue);color:#fff}.nav .d{background:var(--warn);color:#fff}.nav .cur{outline:3px solid var(--navy)}
+iframe{width:100%;height:65vh;border:1px solid var(--sky);border-radius:12px}
+.exp{background:var(--soft);border-left:4px solid var(--blue);padding:10px;border-radius:8px;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid var(--sky);text-align:left}
+.photo{width:130px;height:130px;border-radius:50%;object-fit:cover;border:4px solid var(--sky);background:var(--soft)}
+.leg span{font-size:12px;margin-right:10px}
+.mn{position:fixed;top:calc(58px + env(safe-area-inset-top,0px));right:12px;z-index:50;background:#fff;border:1px solid var(--sky);border-radius:14px;box-shadow:0 10px 30px rgba(11,42,91,.2);padding:6px;min-width:210px}
+.mn button{display:block;width:100%;text-align:left;background:#fff;color:var(--navy);padding:12px}.mn button:hover{background:var(--sky)}
+.pw{-webkit-text-security:disc}
+</style></head><body>
+<div id="app"></div>
+<script>
+// ====== KONFIGURASI: isi base URL GitHub Pages Anda (mis. "https://username.github.io/ukom/data/") ======
+const CONFIG={base:"",pass:""};
+// Struktur file di GitHub: materi.json, soal/index.json, soal/paketX.json, profil.json (lihat README di balasan)
+const MATERI=[["anak","Keperawatan Anak","🧸"],["jiwa","Keperawatan Jiwa","🧠"],["kmb","Keperawatan Medikal Bedah","🫀"],["mat","Keperawatan Maternitas","🤰"],["gadar","Keperawatan Gadar & Kritis","🚑"],["manaj","Manajemen & Etika Keperawatan","⚖️"],["kom","Keperawatan Komunitas","🏘️"],["diag","Diagnosa & Intervensi Keperawatan","📋"]].map(([k,j,i])=>({kode:k,judul:j,ikon:i,html:`<div style="font-family:system-ui;padding:12px"><h2 style="color:#0b2a5b">${j}</h2><p>Ini materi contoh. Ganti dengan file HTML materi Anda di GitHub.</p><ul><li>Konsep dasar</li><li>Pengkajian</li><li>Intervensi prioritas</li></ul></div>`}));
+const PAKET=[{id:"contoh",judul:"Paket Contoh 1",soal:[
+{q:"Pasien anak demam tinggi dengan kejang. Tindakan pertama perawat adalah...",o:["Memberi antipiretik oral","Mempertahankan jalan napas dan posisi aman","Memasang NGT","Melakukan kompres es"],a:1,e:"Prioritas ABC: jaga airway dan keamanan pasien saat kejang."},
+{q:"Tahap komunikasi terapeutik saat perawat memperkenalkan diri disebut...",o:["Kerja","Terminasi","Orientasi","Prainteraksi"],a:2,e:"Fase orientasi: perkenalan dan kontrak."},
+{q:"Tanda khas syok hipovolemik awal adalah...",o:["Bradikardia","Takikardia","Hipertensi","Poliuria"],a:1,e:"Kompensasi awal: denyut jantung meningkat."},
+{q:"Kunjungan nifas pertama (KF1) dilakukan pada...",o:["6-48 jam","3-7 hari","8-28 hari","29-42 hari"],a:0,e:"KF1: 6 jam sampai 2 hari pascapersalinan."},
+{q:"Pencegahan primer di komunitas contohnya...",o:["Imunisasi","Skrining kanker","Rehabilitasi","Terapi obat"],a:0,e:"Imunisasi mencegah sakit sebelum terjadi."},
+{q:"Etik yang berarti berbuat baik kepada pasien adalah...",o:["Autonomi","Beneficence","Justice","Fidelity"],a:1,e:"Beneficence = berbuat baik."}]}];
+const $=s=>document.getElementById(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let U=null,P={},DB=null,paket=PAKET,materi=MATERI,profil={nama:"Nama Pembuat",foto:"",identitas:["Mahasiswa Profesi Ners","Institusi: (isi di profil.json)","Kontak: (isi di profil.json)"]};
+const prot=on=>document.body.classList.toggle("prot",on);
+async function J(p){if(!CONFIG.base)return null;try{const r=await fetch(CONFIG.base+p);return r.ok?await r.json():null}catch(e){return null}}
+async function TXT(p){try{const r=await fetch(CONFIG.base+p);return r.ok?await r.text():null}catch(e){return null}}
+async function loadData(){
+ const m=await J("materi.json");if(m)materi=m.map(x=>({...x,ikon:x.ikon||"📚"}));
+ const s=await J("soal/index.json");if(s){const out=[];for(const x of s){const q=await J("soal/"+x.file);if(q)out.push({id:x.file,judul:x.judul,soal:q})}if(out.length)paket=out}
+ const p=await J("profil.json");if(p)profil=p}
+function cube(){return `<div class="scene"><span class="ico">🩺</span></div>`}
+// ===== Login =====
+function loginView(){prot(false);$("app").innerHTML=`<div class="login"><div class="card">${cube()}<h2>UKOM Nurse Academy</h2><p class="muted">Belajar UKOM Keperawatan</p>
+<input id="n" placeholder="Nama lengkap" autocomplete="name"><input id="p" class="pw" type="text" name="kode-akses" placeholder="Password" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="go" style="width:100%">Masuk</button><p id="err" class="muted" style="color:#dc2626"></p></div></div>`;
+ $("go").onclick=doLogin;$("p").onkeydown=e=>e.key==="Enter"&&doLogin()}
+async function doLogin(){
+ const n=$("n").value.trim(),p=$("p").value;if(!n||!p){$("err").textContent="Nama dan password wajib diisi.";return}
+ if(CONFIG.pass&&p!==CONFIG.pass){$("err").textContent="Password salah.";return}
+ U=n;const rec={nama:n,waktu:new Date().toISOString(),perangkat:navigator.userAgent.slice(0,80)};
+ const log=ls.get("ukom_log",[]);log.push(rec);ls.set("ukom_log",log);
+ try{if(DB)await DB.collection("logins").doc(Date.now()+"-"+Math.random().toString(36).slice(2,7)).set(rec)}catch(e){}
+ ls.set("ukom_last",n);P=ls.get("ukom_p_"+n,{materi:{},latihan:{}});await loadData();dash()}
+const save=()=>ls.set("ukom_p_"+U,P);
+function head(t){return `<div class="top"><h1>🩺 ${t}</h1><span>${esc(U)} <button class="ghost" style="padding:6px 12px" onclick="dash()">🏠</button> <button class="ghost" style="padding:6px 12px;font-size:18px" onclick="menu()">☰</button></span></div><div id="mn"></div>`}
+function menu(){const m=$("mn");m.innerHTML=m.innerHTML?"":`<div class="mn"><button onclick="profilView()">ℹ️ Tentang Pembuat Web</button><button onclick="logView()">📊 Riwayat Login</button><button onclick="logout()">🚪 Keluar</button></div>`}
+function logout(){U=null;loginView()}
+// ===== Dashboard =====
+function dash(){prot(false);
+ const dm=Object.keys(P.materi).length,pk=Object.values(P.latihan).filter(x=>x.done).length;
+ $("app").innerHTML=`${head("Dashboard")}<div class="wrap"><h2 style="color:var(--navy)">Halo, ${esc(U)} 👋</h2>
+ <div class="grid">
+ <div class="card item" onclick="materiView()"><div class="tile"><span class="ico">📚</span></div><h3>Materi</h3><div class="muted">${dm}/${materi.length} selesai</div><div class="bar"><b style="width:${dm/materi.length*100}%"></b></div></div>
+ <div class="card item" onclick="paketView()"><div class="tile"><span class="ico">📝</span></div><h3>Latihan Soal</h3><div class="muted">${pk}/${paket.length} paket selesai</div><div class="bar"><b style="width:${pk/paket.length*100}%"></b></div></div>
+ 
+ </div></div>`}
+// ===== Materi =====
+function materiView(){$("app").innerHTML=`${head("Materi")}<div class="wrap"><div class="grid">${materi.map((m,i)=>`<div class="card item" onclick="openMateri(${i})"><div class="tile"><span class="ico">${m.ikon}</span></div><h3>${esc(m.judul)}</h3><div class="muted">${P.materi[m.kode]?"✅ Selesai":"Belum selesai"}</div></div>`).join("")}</div></div>`}
+async function openMateri(i){const m=materi[i];let h=m.html;if(m.file){h=await TXT(m.file)||"<p>Materi belum dapat dimuat.</p>"}
+ $("app").innerHTML=`${head(esc(m.judul))}<div class="wrap"><iframe sandbox="" id="fr"></iframe><div class="row" style="margin-top:12px"><button onclick="done(${i})">${P.materi[m.kode]?"Tandai belum selesai":"Tandai selesai"}</button><button class="ghost" onclick="materiView()">Daftar materi</button></div></div>`;$("fr").srcdoc=h}
+function done(i){const k=materi[i].kode;P.materi[k]?delete P.materi[k]:P.materi[k]=1;save();openMateri(i)}
+// ===== Latihan =====
+function paketView(){$("app").innerHTML=`${head("Latihan Soal")}<div class="wrap"><div class="grid">${paket.map((p,i)=>{const s=P.latihan[p.id]||{};const n=Object.keys(s.ans||{}).length;return `<div class="card item" onclick="startQ(${i})"><div class="tile"><span class="ico">🧪</span></div><h3>${esc(p.judul)}</h3><div class="muted">${p.soal.length} soal · ${s.done?"Nilai "+s.score:n?"Terisi "+n:"Belum dimulai"}</div></div>`}).join("")}</div></div>`}
+let Q=null;
+function startQ(i){const p=paket[i];const s=P.latihan[p.id]||(P.latihan[p.id]={ans:{},flag:{},done:false});Q={p,s,i,c:0};s.done?review():qView()}
+function qView(){prot(true);const{p,s,c}=Q,q=p.soal[c];
+ $("app").innerHTML=`${head(esc(p.judul))}<div class="wrap"><div class="card"><div class="muted">Soal ${c+1} dari ${p.soal.length}</div><h3>${esc(q.q)}</h3>
+ ${q.o.map((o,k)=>`<button class="opt ${s.ans[c]===k?"sel":""}" onclick="pick(${k})">${"ABCDE"[k]}. ${esc(o)}</button>`).join("")}
+ <div class="row"><button class="ghost" onclick="Q.c--;qView()" ${c?"":"disabled"}>◀ Sebelumnya</button><button class="ghost" onclick="flag()">${s.flag[c]?"✓ Ragu-ragu":"Tandai ragu-ragu"}</button><button class="ghost" onclick="Q.c++;qView()" ${c<p.soal.length-1?"":"disabled"}>Berikutnya ▶</button><button onclick="finish()" style="margin-left:auto">Selesai</button></div></div>
+ <div class="card" style="margin-top:12px"><b>Review soal</b><div class="leg muted"><span>🟦 Terisi</span><span>🟧 Ragu-ragu</span><span>⬜ Belum</span></div><div class="nav">${p.soal.map((_,k)=>`<button class="${s.flag[k]?"d":s.ans[k]!==undefined?"a":""} ${k===c?"cur":""}" onclick="Q.c=${k};qView()">${k+1}</button>`).join("")}</div></div></div>`}
+function pick(k){Q.s.ans[Q.c]=k;save();qView()}
+function flag(){Q.s.flag[Q.c]=!Q.s.flag[Q.c];save();qView()}
+function finish(){const{p,s}=Q;const n=Object.keys(s.ans).length,r=Object.values(s.flag).filter(Boolean).length;
+ if(!confirm(`Terisi ${n}/${p.soal.length}, ragu-ragu ${r}. Selesaikan latihan?`))return;
+ s.score=Math.round(p.soal.filter((q,k)=>s.ans[k]===q.a).length/p.soal.length*100);s.done=true;save();review()}
+function review(){prot(true);const{p,s}=Q;
+ $("app").innerHTML=`${head("Hasil: "+esc(p.judul))}<div class="wrap"><div class="card" style="text-align:center"><div class="tile"><span class="ico">🏆</span></div><h2 style="color:var(--navy);margin:4px">Nilai: ${s.score}</h2><div class="row" style="justify-content:center"><button onclick="redo()">Ulangi</button><button class="ghost" onclick="paketView()">Daftar paket</button></div></div>
+ ${p.soal.map((q,k)=>`<div class="card" style="margin-top:12px"><b>${k+1}. ${esc(q.q)}</b>${q.o.map((o,j)=>`<div class="opt ${j===q.a?"right":s.ans[k]===j?"wrong":""}">${"ABCDE"[j]}. ${esc(o)}${s.ans[k]===j?" ← jawabanmu":""}</div>`).join("")}<div class="exp"><b>Pembahasan:</b> ${esc(q.e||"-")}</div></div>`).join("")}</div>`}
+function redo(){Q.s.ans={};Q.s.flag={};Q.s.done=false;Q.c=0;save();qView()}
+// ===== Profil =====
+function profilView(){prot(true);$("app").innerHTML=`${head("Pembuat Web")}<div class="wrap"><div class="card" style="text-align:center">${cube()}${profil.foto?`<img class="photo" src="${esc(profil.foto)}" alt="foto">`:`<div class="photo" style="display:grid;place-items:center;font-size:60px;margin:auto">👩‍⚕️</div>`}<h2 style="color:var(--navy)">${esc(profil.nama)}</h2>${(profil.identitas||[]).map(x=>`<p class="muted">${esc(x)}</p>`).join("")}</div></div>`}
+// ===== Rekap login =====
+async function logView(){let L=ls.get("ukom_log",[]),src="perangkat ini";
+ try{if(DB){const s=await DB.collection("logins").get();const a=[];s.forEach(d=>a.push(d.data()));if(a.length){L=a;src="semua pengguna"}}}catch(e){}
+ L=L.slice().sort((a,b)=>b.waktu.localeCompare(a.waktu));
+ $("app").innerHTML=`${head("Rekap Login")}<div class="wrap"><div class="card"><p class="muted">Sumber data: ${src} · total ${L.length} login</p><div style="overflow-x:auto"><table><tr><th>Nama</th><th>Waktu</th></tr>${L.map(r=>`<tr><td>${esc(r.nama)}</td><td>${new Date(r.waktu).toLocaleString("id-ID")}</td></tr>`).join("")}</table></div></div></div>`}
+// ===== Proteksi screenshot (upaya terbaik di sisi browser) =====
+document.addEventListener("contextmenu",e=>document.body.classList.contains("prot")&&e.preventDefault());
+document.addEventListener("keyup",e=>{if(e.key==="PrintScreen"){try{navigator.clipboard.writeText("Screenshot dinonaktifkan")}catch(x){}}});
+document.addEventListener("keydown",e=>{if(document.body.classList.contains("prot")&&((e.ctrlKey||e.metaKey)&&["p","s"].includes(e.key.toLowerCase())||(e.metaKey&&e.shiftKey)))e.preventDefault()});
+const bl=on=>document.body.classList.toggle("blur",on&&document.body.classList.contains("prot"));
+window.addEventListener("blur",()=>bl(true));window.addEventListener("focus",()=>bl(false));
+document.addEventListener("visibilitychange",()=>bl(document.hidden));
+// ===== Mulai =====
+loginView();
+try{if(window.claude)claude.use("db").then(d=>{DB=d}).catch(()=>{})}catch(e){}
+</script></body></html>
